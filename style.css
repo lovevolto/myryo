@@ -1,0 +1,226 @@
+/* =========================================================
+   CONFIGURAÇÕES — troque as cores e a fonte aqui
+   ========================================================= */
+:root {
+  --main: #f4bdd3;      /* cor principal (rosa) */
+  --accent: #a8e0cc;    /* cor de destaque (verde menta) */
+  --bg1: #fff7fa;       /* fundo 1 */
+  --bg2: #f1faf7;       /* fundo 2 */
+  --text: #111;         /* cor do texto */
+  --muted: #8a8a8a;     /* texto cinza (@, data) */
+  --font: 'Galmuri9', monospace;
+
+  /* Foto no cabeçalho (opcional). Exemplo: url("imagens/cabecalho.jpg")
+     Deixe "none" para manter o xadrez. */
+  --header-image: none;
+
+  /* Tons derivados (não precisa mexer) */
+  --main-soft: color-mix(in srgb, var(--main) 30%, white);
+  --main-mid: color-mix(in srgb, var(--main) 60%, white);
+  --accent-soft: color-mix(in srgb, var(--accent) 35%, white);
+  --accent-dark: color-mix(in srgb, var(--accent) 60%, #2c6b55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background-color: var(--bg1);
+  background-image:
+    linear-gradient(var(--main-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--main-soft) 1px, transparent 1px),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  background-attachment: fixed;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Centralização ---------- */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 16px 60px;
+}
+.room { width: 100%; max-width: 680px; }
+
+/* ---------- Aba ---------- */
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--main);
+  color: color-mix(in srgb, var(--main) 40%, #5a3a48);
+  padding: 8px 52px 8px 18px;
+  border-radius: 18px 18px 0 0;
+  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+  letter-spacing: 1px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Janela ---------- */
+.window {
+  background: #fff;
+  border: 4px solid var(--main);
+  border-radius: 0 22px 22px 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--main) 40%, transparent);
+}
+
+.top { background: var(--main-mid); padding-bottom: 12px; }
+
+.browser-bar {
+  padding: 12px 14px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav {
+  display: flex; gap: 10px; padding: 0 8px;
+  background: #fff; border-radius: 10px; height: 38px; align-items: center;
+}
+.nav svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: color-mix(in srgb, var(--main) 55%, #7a4a5e);
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.url {
+  flex: 1;
+  text-align: center;
+  background: var(--accent-soft);
+  color: color-mix(in srgb, var(--accent) 30%, #3d5a50);
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hearts {
+  background: var(--accent);
+  color: var(--accent-dark);
+  margin: 0 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  height: 24px;
+  line-height: 24px;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+/* ---------- Header (xadrez) ---------- */
+.header {
+  height: 190px;
+  background-color: #fff;
+  background-image:
+    var(--header-image),
+    linear-gradient(90deg, color-mix(in srgb, var(--main) 40%, transparent) 50%, transparent 50%),
+    linear-gradient(color-mix(in srgb, var(--main) 40%, transparent) 50%, transparent 50%);
+  background-size: cover, 44px 44px, 44px 44px;
+  background-position: center, 0 0, 0 0;
+}
+
+/* ---------- Perfil ---------- */
+.profile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  padding: 0 24px 28px;
+}
+
+.avatar {
+  width: 112px; height: 112px;
+  margin-top: -56px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  outline: 3px solid var(--main-mid);
+  background-color: var(--main-soft);
+  overflow: hidden;
+  grid-column: 1;
+  position: relative;
+  z-index: 2;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.info { grid-column: 1; }
+.box { grid-column: 2; grid-row: 1 / span 2; margin-top: 18px; align-self: start; }
+
+.name { font-size: 34px; line-height: 1.1; margin-top: 6px; letter-spacing: -1px; }
+.handle { color: var(--muted); margin-bottom: 10px; }
+.bio { margin-bottom: 8px; font-size: 14px; }
+.joined { color: var(--muted); display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.joined svg { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; }
+
+.box {
+  border: 1.5px solid var(--main-mid);
+  border-radius: 4px;
+  background: #fff;
+}
+.box-title {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1.5px solid var(--main-soft);
+  color: color-mix(in srgb, var(--main) 50%, #8a5a70);
+}
+.star {
+  border: 1px solid var(--main-mid);
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+.box-body { padding: 12px 14px; font-size: 14px; line-height: 1.8; }
+
+/* ---------- Galeria ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.shot {
+  position: relative;
+  margin: 0;
+  min-height: 300px;
+  background-color: var(--main-soft);
+  overflow: hidden;
+}
+.shot.big { grid-column: 1 / -1; min-height: 420px; }
+.shot img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.shot figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 16px 18px;
+  text-align: center;
+  display: flex; flex-direction: column;
+}
+.shot figcaption.right { text-align: right; padding-right: 30px; }
+.cap-name {
+  font-size: 30px;
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 0 0 6px rgba(0,0,0,.45);
+}
+.cap-tag { color: #fff; font-size: 14px; text-shadow: 0 0 4px rgba(0,0,0,.45); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 620px) {
+  .profile { grid-template-columns: 1fr; }
+  .box { grid-column: 1; grid-row: auto; margin-top: 8px; }
+  .shot, .shot.big { min-height: 260px; }
+  .gallery { grid-template-columns: 1fr; }
+  .nav { padding: 0 6px; gap: 6px; }
+  .cap-name { font-size: 24px; }
+}
